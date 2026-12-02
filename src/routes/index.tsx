@@ -1,48 +1,48 @@
-//श्री
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { editorialBody } from "@/portfolio/body";
+import { createFileRoute } from '@tanstack/react-router';
+import { editorialBody } from '../portfolio/body';
 
-const TITLE = "Kirtivardhan Singh · Software Developer & NLP Researcher";
-const DESC = "Portfolio of Kirtivardhan Singh: natural language processing, computational philology, neuro-symbolic systems and software engineering.";
-
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      {
+        title: 'Kirtivardhan Singh · Portfolio',
+      },
+      {
+        name: 'description',
+        content: 'Personal portfolio and research archive of Kirtivardhan Singh.',
+      },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-function Index() {
-  useEffect(() => {
-    // Wires up the theme toggle, mobile menu, email copy and Vanic glyph animation.
-    new Function(SCRIPT)();
-  }, []);
-
-  return <div className="antialiased overflow-x-hidden" dangerouslySetInnerHTML={{ __html: editorialBody }} />;
+function HomePage() {
+  return (
+    <>
+      <div dangerouslySetInnerHTML={{ __html: editorialBody }} />
+      <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
+    </>
+  );
 }
 
 const SCRIPT = `
-  /* --------------------------------------------------------------------- */
-  /* 1. Light / Dark Mode Toggle with Persistence                          */
-  /* --------------------------------------------------------------------- */
+(function () {
+  /* 1. Theme toggle */
   const htmlEl = document.documentElement;
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const iconSun = document.getElementById('icon-sun');
-  const iconMoon = document.getElementById('icon-moon');
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const sunIcon = document.getElementById('theme-icon-sun');
+  const moonIcon = document.getElementById('theme-icon-moon');
 
   function syncThemeIcons() {
     const isDark = htmlEl.classList.contains('dark');
-    if (iconSun && iconMoon) {
-      iconSun.classList.toggle('hidden', !isDark);
-      iconMoon.classList.toggle('hidden', isDark);
+    if (sunIcon && moonIcon) {
+      if (isDark) {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
     }
   }
 
@@ -126,13 +126,13 @@ const SCRIPT = `
     { text: 'वाणी', script: 'devanagari' },
     { text: 'संधि', script: 'devanagari' },
     { text: 'संस्कृत', script: 'devanagari' },
-     { text: 'गुरु', script: 'devanagari' },
+    { text: 'गुरु', script: 'devanagari' },
     { text: 'कर्म', script: 'devanagari' },
     { text: 'ज्ञान', script: 'devanagari' },
-     { text: 'श्री', script: 'devanagari' },
+    { text: 'श्री', script: 'devanagari' },
     { text: 'अ', script: 'devanagari' },
     { text: 'क', script: 'devanagari' },
-     { text: 'அல்லது', script: 'tamil' },
+    { text: 'அல்லது', script: 'tamil' },
     { text: 'श्लोक', script: 'devanagari' },
     { text: 'पद', script: 'devanagari' },
     { text: 'தமிழ்', script: 'tamil' },
@@ -199,7 +199,6 @@ const SCRIPT = `
     el.style.left = xPct.toFixed(1) + '%';
     el.style.top = yPct.toFixed(1) + '%';
     el.style.fontSize = sizeRem + 'rem';
-    /* Color is left to your .floating-glyph.devanagari / .tamil CSS rules */
     el.style.setProperty('--dur', duration + 's');
     el.style.setProperty('--peak-opacity', peakOpacity);
     el.style.setProperty('--rot-start', rand(-8, 8).toFixed(1) + 'deg');
@@ -208,26 +207,28 @@ const SCRIPT = `
     el.style.setProperty('--drift-mid-x', (outwardX * 0.6 + rand(-6, 6)).toFixed(1) + 'px');
     el.style.setProperty('--drift-mid-y', (-rand(20, 36)).toFixed(1) + 'px');
     el.style.setProperty('--drift-end-x', (outwardX + rand(-10, 10)).toFixed(1) + 'px');
-    el.style.setProperty('--drift-end-y', (-rand(50, 78)).toFixed(1) + 'px');
+    el.style.setProperty('--drift-end-y', (-rand(44, 76)).toFixed(1) + 'px');
 
-    activeGlyphCount += 1;
     glyphLayer.appendChild(el);
+    activeGlyphCount++;
 
-    el.addEventListener('animationend', function () {
-      el.remove();
+    setTimeout(function () {
+      if (el.parentNode === glyphLayer) {
+        glyphLayer.removeChild(el);
+      }
       activeGlyphCount = Math.max(0, activeGlyphCount - 1);
-    }, { once: true });
+    }, parseFloat(duration) * 1000 + 100);
   }
 
-  function startGlyphs() {
-    if (prefersReducedMotion || spawnInterval) return;
-    spawnIndicGlyph();
-    setTimeout(spawnIndicGlyph, 140);
-    setTimeout(spawnIndicGlyph, 300);
+  function startSpawning() {
+    if (spawnInterval) return;
+    for (let i = 0; i < 4; i++) {
+      setTimeout(spawnIndicGlyph, i * 160);
+    }
     spawnInterval = setInterval(spawnIndicGlyph, 340);
   }
 
-  function stopGlyphs() {
+  function stopSpawning() {
     if (spawnInterval) {
       clearInterval(spawnInterval);
       spawnInterval = null;
@@ -235,11 +236,10 @@ const SCRIPT = `
   }
 
   if (vanicCard) {
-    vanicCard.addEventListener('mouseenter', startGlyphs);
-    vanicCard.addEventListener('mouseleave', stopGlyphs);
-    vanicCard.addEventListener('focusin', startGlyphs);
-    vanicCard.addEventListener('focusout', function (e) {
-      if (!vanicCard.contains(e.relatedTarget)) stopGlyphs();
-    });
+    vanicCard.addEventListener('mouseenter', startSpawning);
+    vanicCard.addEventListener('mouseleave', stopSpawning);
+    vanicCard.addEventListener('focusin', startSpawning);
+    vanicCard.addEventListener('focusout', stopSpawning);
   }
+})();
 `;

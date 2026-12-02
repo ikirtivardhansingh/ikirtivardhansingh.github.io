@@ -76,17 +76,17 @@ export const editorialBody = `
         Kirtivardhan Singh
       </h1>
 
-      <!-- Italicized NLP Subtitle -->
+      <!-- Italicized Subtitle -->
       <p class="mt-2.5 font-serif italic text-lg sm:text-xl text-[var(--text-secondary)]">
-        Natural Language Processing · Computational Philology · Neuro-Symbolic Systems
+        Software Engineering · Natural Language Processing · Computational Philology
       </p>
 
       <!-- Identity-Focused Introduction -->
       <p class="mt-6 text-base sm:text-[1.05rem] text-[var(--text-secondary)] leading-[1.78]">
-        I am a developer and independent researcher drawn to the boundary between formal structure and statistical learning. My curiosity sits where classical languages, disciplined engineering, and modern machine learning meet, asking how explicit linguistic knowledge can make language models more faithful, interpretable, and grounded beyond high-resource English corpora.
+        I am a software engineer and researcher working across distributed systems, machine learning pipelines, and natural language processing. With enterprise engineering experience delivering resilient backend services and production tooling, my research explores the intersection of formal linguistic structure and statistical learning, building grounded, interpretable NLP systems beyond standard high-resource corpora.
       </p>
 
-      <!-- Exact 5 Hero Action Buttons -->
+      <!-- 5 Hero Action Buttons -->
       <div class="hero-actions">
         <a href="#resume-pdf" class="btn btn-primary" target="_blank" rel="noopener">
           Resume (PDF)
@@ -167,7 +167,7 @@ export const editorialBody = `
                 DRDO · Institute of Nuclear Medicine &amp; Allied Sciences (INMAS)
               </h3>
               <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                Research Intern (ML &amp; Cognitive Intelligence) · New Delhi · Nov. 2021 – Mar. 2022
+                Research Intern (ML &amp; Cognitive Intelligence) · <span class="whitespace-nowrap">New Delhi</span> · Nov. 2021 – Mar. 2022
               </p>
             </div>
           </div>
@@ -201,7 +201,7 @@ export const editorialBody = `
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
-              Deloitte LLP · Developer I
+              Deloitte LLP · Full-Stack Developer
             </h3>
             <span class="font-mono text-xs text-[var(--text-muted)]">Dec. 2022 – Sept. 2025 · Mumbai, India</span>
           </div>
@@ -216,7 +216,7 @@ export const editorialBody = `
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
               VIPS-TC, GGSIPU · Undergraduate Teaching Assistant (Data Science &amp; ML)
             </h3>
-            <span class="font-mono text-xs text-[var(--text-muted)]">Sept. 2021 – Apr. 2022 · New Delhi</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">Sept. 2021 – Apr. 2022 · <span class="whitespace-nowrap">New Delhi</span></span>
           </div>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
             Mentored 120+ freshman and sophomore students through hands-on Data Science and Machine Learning labs, technical workshops, code reviews, and coursework grading.
@@ -236,7 +236,7 @@ export const editorialBody = `
         <span class="font-mono text-xs text-[var(--text-muted)]">Full-stack, Benchmarks, Robotics &amp; ML Systems</span>
       </div>
 
-      <!-- 4 Primary Project Cards -->
+      <!-- Projects Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- 1. NormGist -->
         <article class="editorial-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
@@ -246,7 +246,7 @@ export const editorialBody = `
               <span class="font-mono text-xs text-[var(--text-muted)]">Nov. 2026</span>
             </div>
             <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Cross-cultural norm distillation and 6-arm deterministic log-probability benchmark across <strong class="font-medium text-[var(--text-primary)]">2,615 NormAd v2 scenarios</strong> (75 countries) and <strong class="font-medium text-[var(--text-primary)]">22,990 CultureBank entries</strong> on Qwen2.5-7B-Instruct, with automated anti-leakage tests. Cluster-distilled summaries outperform raw RAG by <span class="font-mono text-xs font-medium text-[#2D6A4F] dark:text-[#52B788]">+0.0374 Macro-F1 (p &lt; 10⁻⁶)</span>.
+              Cross-cultural norm distillation and 6-arm deterministic log-probability benchmark across <strong class="font-medium text-[var(--text-primary)]">2,615 NormAd v2 scenarios</strong> (75 countries) and <strong class="font-medium text-[var(--text-primary)]">22,990 CultureBank entries</strong> on Qwen2.5-7B-Instruct, with automated anti-leakage tests. Cluster-distilled summaries achieved 0.3903 vs. 0.3528 Macro-F1 (<span class="font-mono text-xs font-medium text-[#2D6A4F] dark:text-[#52B788]">+0.0374 unrounded gap</span> over raw RAG, p &lt; 10⁻⁶); showed no statistically significant gain over zero-shot country-aware prompting and exhibited poor confidence calibration.
             </p>
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
@@ -265,18 +265,18 @@ export const editorialBody = `
               <span class="font-mono text-xs text-[var(--text-muted)]">Feb. 2022</span>
             </div>
             <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              <em>Cognitive Intelligent Mapping Rover</em> · end-to-end autonomous spatial navigation pipeline spanning Unity ML-Agents simulation, reinforcement learning policy training, and edge deployment on NVIDIA Jetson Nano. Published as an Undergraduate Technical Report.
+              <em>Cognitive Intelligent Mapping Rover</em> · K. Singh, A. Saha · end-to-end autonomous spatial navigation pipeline spanning Unity ML-Agents simulation, deep-learning policy training, and edge deployment on NVIDIA Jetson Nano. Undergraduate Technical Report.
             </p>
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
-            <span class="text-[var(--text-muted)]">Unity ML-Agents · RL · Jetson Nano</span>
+            <span class="text-[var(--text-muted)]">Unity ML-Agents · Deep RL · Jetson Nano</span>
             <a href="https://doi.org/10.5281/zenodo.23215497" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               Zenodo DOI ↗
             </a>
           </div>
         </article>
 
-        <!-- 3. CMEO (Separate Primary Card) -->
+        <!-- 3. CMEO -->
         <article class="editorial-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-baseline justify-between gap-2">
@@ -288,14 +288,14 @@ export const editorialBody = `
             </p>
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
-            <span class="text-[var(--text-muted)]">Node.js · Python · FastAPI</span>
+            <span class="text-[var(--text-muted)]">Node.js · Python · REST / CLI</span>
             <a href="https://github.com/ikirtivardhansingh/CMEO" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
         </article>
 
-        <!-- 4. IFEE (Separate Primary Card) -->
+        <!-- 4. IFEE -->
         <article class="editorial-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-baseline justify-between gap-2">
@@ -307,19 +307,20 @@ export const editorialBody = `
             </p>
           </div>
           <div class="flex items-center justify-between pt-3 border-t editorial-divider text-xs font-mono">
-            <span class="text-[var(--text-muted)]">Python · Pandas · Scikit-learn</span>
+            <span class="text-[var(--text-muted)]">Python · FastAPI · Scikit-learn · Pandas</span>
             <a href="https://github.com/ikirtivardhansingh/IFEE" target="_blank" rel="noopener noreferrer" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">
               GitHub ↗
             </a>
           </div>
         </article>
+
         <!-- 5. FieldSense -->
         <article class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3 md:col-span-2">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <h3 class="font-serif text-xl font-semibold text-[var(--text-primary)]">
               FieldSense · Rule-Based VS Code Schema &amp; Documentation Extension
             </h3>
-            <span class="font-mono text-xs text-[var(--text-muted)]">JavaScript · VS Code API · Zero-LLM</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">JavaScript · VS Code API · <span class="whitespace-nowrap">Zero-LLM</span></span>
           </div>
           <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
             Built during my time at Deloitte to automate JSON API/schema field documentation and catch schema drift without LLMs. Queries organization metadata APIs, parses recurring sprint specifications (<code class="font-mono text-xs">.docx</code> / <code class="font-mono text-xs">.xlsx</code>), generates rule-based field descriptions, updates files in place, and surfaces type mismatches or missing fields directly as VS Code diagnostics.
@@ -337,12 +338,12 @@ export const editorialBody = `
           <h2 id="education-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
             Education
           </h2>
-          <span class="font-mono text-xs text-[var(--text-muted)]">June 2022</span>
+          <span class="font-mono text-xs text-[var(--text-muted)]">2019 – 2022</span>
         </div>
 
         <div class="space-y-1.5">
           <h3 class="font-serif text-xl font-medium text-[var(--text-primary)]">
-            Guru Gobind Singh Indraprastha University (GGSIPU), New Delhi
+            Guru Gobind Singh Indraprastha University (GGSIPU), <span class="whitespace-nowrap">New Delhi</span>
           </h3>
           <p class="text-sm sm:text-[0.95rem] text-[var(--text-secondary)]">
             Bachelor of Computer Applications (B.C.A.) · GPA: <strong class="font-medium text-[var(--text-primary)]">8.75 / 10.0</strong>
