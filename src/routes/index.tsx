@@ -1,37 +1,95 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { editorialBody } from '../portfolio/body';
+
+const SITE = 'https://ikirtivardhansingh.github.io/';
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': SITE + '#page',
+      url: SITE,
+      name: 'Kirtivardhan Singh · Software Engineer & NLP Researcher',
+      mainEntity: { '@id': SITE + '#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': SITE + '#person',
+      name: 'Kirtivardhan Singh',
+      alternateName: ['Kirtivardhan', 'Kirti Vardhan Singh', 'ikirtivardhan', 'ikirtivardhansingh'],
+      url: SITE,
+      email: 'mailto:ikirtivardhan@gmail.com',
+      jobTitle: ['Software Engineer', 'NLP Researcher', 'Independent Researcher'],
+      description:
+        'Software engineer and researcher working across distributed systems, machine learning pipelines, computational philology and natural language processing.',
+      address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Guru Gobind Singh Indraprastha University' },
+        { '@type': 'CollegeOrUniversity', name: 'Vivekananda Institute of Professional Studies - Technical Campus (VIPS-TC)' },
+      ],
+      memberOf: [
+        { '@type': 'Organization', name: 'ACE (Association of Computer Enthusiasts), VIPS-TC', url: 'https://vipsace.org/members', roleName: 'President & R&D Head' },
+        { '@type': 'Organization', name: 'National Service Scheme (NSS)' },
+      ],
+      affiliation: [
+        { '@type': 'Organization', name: 'Deloitte' },
+        { '@type': 'Organization', name: 'INMAS Labs, DRDO' },
+        { '@type': 'Organization', name: 'Vanic', url: 'https://vanic.org' },
+      ],
+      knowsAbout: [
+        'Natural Language Processing', 'Computational Philology', 'Machine Learning', 'Distributed Systems',
+        'Low-Resource NLP', 'Sanskrit NLP', 'Retrieval-Augmented Generation', 'EEG Signal Processing', 'Robotics',
+      ],
+      sameAs: [
+        'https://linkedin.com/in/ikirtivardhan',
+        'https://github.com/ikirtivardhansingh',
+        'https://vipsace.org/members',
+        'https://vanic.org',
+        'https://library.vanic.org/manifest',
+        'https://doi.org/10.5281/zenodo.23215497',
+      ],
+    },
+  ],
+};
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
       {
-        title: 'Kirtivardhan Singh · Portfolio',
+        title: 'Kirtivardhan Singh · Software Engineer & NLP Researcher',
       },
       {
         name: 'description',
-        content: 'Personal portfolio and research archive of Kirtivardhan Singh.',
+        content: 'Kirtivardhan Singh: software engineer and NLP researcher. Deloitte, INMAS Labs (DRDO), Vanic, ACE VIPS-TC President. Research in computational philology and low-resource NLP.',
       },
+      { property: 'og:title', content: 'Kirtivardhan Singh · Software Engineer & NLP Researcher' },
+      { property: 'og:description', content: 'Kirtivardhan Singh: software engineer and NLP researcher. Deloitte, INMAS Labs (DRDO), Vanic, ACE VIPS-TC President. Research in computational philology and low-resource NLP.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
+      { property: 'og:url', content: SITE },
     ],
+    links: [{ rel: 'canonical', href: SITE }],
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify(JSON_LD) }],
   }),
   component: HomePage,
 });
 
 function HomePage() {
-  return (
-    <>
-      <div dangerouslySetInnerHTML={{ __html: editorialBody }} />
-      <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
-    </>
-  );
+  useEffect(() => {
+    new Function(SCRIPT)();
+  }, []);
+
+  return <div dangerouslySetInnerHTML={{ __html: editorialBody }} />;
 }
 
 const SCRIPT = `
 (function () {
   /* 1. Theme toggle */
   const htmlEl = document.documentElement;
-  const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const sunIcon = document.getElementById('theme-icon-sun');
-  const moonIcon = document.getElementById('theme-icon-moon');
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const sunIcon = document.getElementById('icon-sun');
+  const moonIcon = document.getElementById('icon-moon');
 
   function syncThemeIcons() {
     const isDark = htmlEl.classList.contains('dark');

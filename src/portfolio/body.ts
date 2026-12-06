@@ -83,7 +83,7 @@ export const editorialBody = `
 
       <!-- Identity-Focused Introduction -->
       <p class="mt-6 text-base sm:text-[1.05rem] text-[var(--text-secondary)] leading-[1.78]">
-        I am a software engineer and researcher working across distributed systems, machine learning pipelines, and natural language processing. With enterprise engineering experience delivering resilient backend services and production tooling, my research explores the intersection of formal linguistic structure and statistical learning, building grounded, interpretable NLP systems beyond standard high-resource corpora.
+        Kirtivardhan is a software engineer and an independent researcher working across machine learning optimization methods and, and natural language processing, primarily around low-resourced languages. His research explores the intersection of formal linguistic structure and statistical learning, building grounded, interpretable NLP systems beyond standard high-resource corpora.
       </p>
 
       <!-- 5 Hero Action Buttons -->
@@ -371,7 +371,7 @@ export const editorialBody = `
       <div class="space-y-4 text-sm sm:text-[0.95rem] text-[var(--text-secondary)] leading-relaxed">
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
           <div>
-            <strong class="font-medium text-[var(--text-primary)]">President &amp; R&amp;D Head, ACE &amp; CSI Chapter (VIPS-TC)</strong>
+            <strong class="font-medium text-[var(--text-primary)]">President &amp; R&amp;D Head, <a href="https://vipsace.org/members" target="_blank" rel="noopener" class="text-[#23414D] dark:text-[#7EB8CC] hover:underline">ACE</a> &amp; CSI Chapter (VIPS-TC)</strong>
             · Led a 1,300+ member student developer community and directed HackVSIT (2,200+ participants).
           </div>
           <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2019 – 2022</span>
@@ -417,6 +417,7 @@ export const editorialBody = `
           <a href="https://vanic.org" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">Vanic</a>
           <a href="https://library.vanic.org/manifest" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">Manifest</a>
           <a href="https://linkedin.com/in/ikirtivardhan" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">LinkedIn</a>
+          <a href="https://vipsace.org/members" target="_blank" rel="noopener" class="hover:text-[var(--text-primary)] transition-colors">ACE</a>
         </div>
         <p class="font-mono text-xs text-[var(--text-muted)]">Gurugram, India · Updated Nov. 2026</p>
       </div>
