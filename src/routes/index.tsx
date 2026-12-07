@@ -182,8 +182,8 @@ const SCRIPT = `
 
   const GLYPHS = [
     { text: 'वाणी', script: 'devanagari' },
-    { text: 'संधि', script: 'devanagari' },
     { text: 'संस्कृत', script: 'devanagari' },
+      { text: 'संधि', script: 'devanagari' },
     { text: 'गुरु', script: 'devanagari' },
     { text: 'कर्म', script: 'devanagari' },
     { text: 'ज्ञान', script: 'devanagari' },

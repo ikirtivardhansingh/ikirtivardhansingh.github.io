@@ -1,6 +1,6 @@
 import { r as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CsnJRG6R.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-DoE-FiOc.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var editorialBody = `
@@ -533,8 +533,8 @@ var SCRIPT = `
 
   const GLYPHS = [
     { text: 'वाणी', script: 'devanagari' },
-    { text: 'संधि', script: 'devanagari' },
     { text: 'संस्कृत', script: 'devanagari' },
+      { text: 'संधि', script: 'devanagari' },
     { text: 'गुरु', script: 'devanagari' },
     { text: 'कर्म', script: 'devanagari' },
     { text: 'ज्ञान', script: 'devanagari' },
