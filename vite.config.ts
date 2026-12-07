@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import { nitro } from "nitro/vite";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   server: { host: "::", port: 8080 },
   plugins: [
     tsConfigPaths(),
@@ -15,7 +15,14 @@ export default defineConfig({
       pages: [{ path: "/" }],
       prerender: { enabled: true, autoStaticPathsDiscovery: false },
     }),
-    nitro({ output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" } }),
+    command === "build" &&
+      nitro({
+        output: {
+          dir: "dist",
+          serverDir: "dist/server",
+          publicDir: "dist/client",
+        },
+      }),
     viteReact(),
-  ],
-});
+  ].filter(Boolean),
+}));
